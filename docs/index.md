@@ -55,7 +55,7 @@ You will be prompted and then your repo will be setup.
 After you have just used the `copier` to create this repo, you might want to run the following commands:
 
 - `just init` to initialize a `git` repository
-- `just dev` to create a virtual environment and install the pre-commit hooks
+- `just venv` to create a virtual environment
 
 [Just]: https://github.com/casey/just
 [Zensical]: https://zensical.org/

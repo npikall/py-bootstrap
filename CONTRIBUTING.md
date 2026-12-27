@@ -12,7 +12,7 @@ Report bugs at [`github.com/npikall/py-bootstrap`][repo].
 
 If you are reporting a bug, please include:
 
-- Your operating system name and version. (run `just info`)
+- Your operating system name and version.
 - Any details about your local setup that might be helpful in troubleshooting.
 - Detailed steps to reproduce the bug.
 
@@ -64,7 +64,7 @@ Ready to contribute? Here's how to set up `py-bootstrap` for local development.
    uv sync
 
    # to install the pre-commit hooks
-   just hooks
+   uvx prek install
    ```
 
 6. Create a branch for local development:
@@ -73,15 +73,18 @@ Ready to contribute? Here's how to set up `py-bootstrap` for local development.
    ```
    Now you can make your changes locally.
 
-7. When you're done making changes, check that your changes are formatted correctly and the tests, including testing other Python versions.
+7. When you're done making changes, format and check your changes, and run the tests.
    ```sh
-   # to lint, format, typecheck and run the tests in python 3.13
-   just ci 3.13
-
-   # or to run the tests on different python versions
-   just testall
+   just fmt
+   just lint
+   just test
    ```
-   To get the linter, formatter and the typechecker all you need is [uv].
+   The tests compare the rendered template with approved files in `tests/testdata/`.
+   If you changed the template on purpose, review the differences and approve them.
+   This needs [delta] and [gum].
+   ```sh
+   just review
+   ```
 
 8. Commit your changes and push your branch to GitHub:
    ```sh
@@ -98,11 +101,11 @@ Before you submit a pull request, check that it meets these guidelines:
 
 1. The pull request should include tests.
 2. If the pull request adds functionality, the docs should be updated. Put your new functionality into a function with a docstring, and add the feature to the list in README.md.
-3. The pull request should work for Python 3.12 and 3.13. Tests run in GitHub Actions on every pull request to the main branch, make sure that the tests pass for all supported Python versions.
+3. The pull request should work for Python 3.13 and later. Tests run in GitHub Actions on every push, make sure that they pass.
 
 ## Deploying
 
-A reminder for the maintainers on how to deploy. Make sure all your changes are committed. Then run:
+A reminder for the maintainers on how to deploy. Make sure all your changes are committed. `just release` lints, tests and checks that the dependencies are up to date. If the dependency check fails, run `just update` first. Then run:
 
 ```sh
 just release patch # target can be semver or bump incrementation
@@ -113,5 +116,7 @@ git push --tags
 You can set up a [GitHub Actions workflow](https://docs.github.com/en/actions/use-cases-and-examples/building-and-testing/building-and-testing-python#publishing-to-pypi) to automatically deploy your package to PyPI when you push a new tag.
 
 [uv]: https://docs.astral.sh/uv/
+[delta]: https://github.com/dandavison/delta
+[gum]: https://github.com/charmbracelet/gum
 [Just]: https://github.com/casey/just
 [repo]: https://github.com/npikall/py-bootstrap/issues
