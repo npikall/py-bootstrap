@@ -28,7 +28,7 @@ test *args:
 
 # inspect the test coverage in a browser
 cover:
-    uv run pytest --cov-report=html --cov=my_custom_module
+    uv run pytest --cov-report=html --cov=my_awesome_project
     uv run python -m webbrowser htmlcov/index.html
 
 # clean all build/compilation and cache files and directories

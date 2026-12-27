@@ -2,6 +2,6 @@
 title: API reference
 ---
 
-::: my_custom_module
+::: my_awesome_project
 
     handler: python

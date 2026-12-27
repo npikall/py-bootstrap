@@ -37,9 +37,6 @@ dev = [
   "zensical>=0.1.8",
 ]
 
-[tool.uv.build-backend]
-module-name = "example"
-
 [tool.ruff]
 line-length = 88
 indent-width = 4

@@ -3,7 +3,7 @@ build-backend = "uv_build"
 requires = [ "uv-build>=0.14,<0.15" ]
 
 [project]
-name = "my-custom-package"
+name = "my-awesome-project"
 version = "0.0.0"
 description = "The project description..."
 readme = "README.md"
@@ -37,9 +37,6 @@ dev = [
   "zensical>=0.1.8",
 ]
 
-[tool.uv.build-backend]
-module-name = "my_custom_module"
-
 [tool.ruff]
 line-length = 88
 indent-width = 4
@@ -68,7 +65,7 @@ table_format = "long"
 collapse_tables = [ "project.authors" ]
 
 [tool.pytest.ini_options]
-addopts = "--cov=my_custom_module --cov-report term-missing -rsx --color=yes"
+addopts = "--cov=my_awesome_project --cov-report term-missing -rsx --color=yes"
 
 [tool.coverage.run]
 relative_files = true

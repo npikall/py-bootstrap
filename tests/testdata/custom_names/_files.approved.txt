@@ -8,7 +8,7 @@ README.md
 docs/reference/api.md
 justfile
 pyproject.toml
-src/my_custom_module/__init__.py
-src/my_custom_module/py.typed
+src/my_awesome_project/__init__.py
+src/my_awesome_project/py.typed
 tests/test_meta.py
 zensical.toml
