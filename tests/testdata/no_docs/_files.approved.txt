@@ -1,0 +1,10 @@
+--- removed ---
+docs/changelog.md
+docs/contributing.md
+docs/index.md
+docs/license.md
+docs/reference/api.md
+zensical.toml
+--- added or changed ---
+justfile
+pyproject.toml

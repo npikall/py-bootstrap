@@ -64,3 +64,9 @@ site/
 /**/*.zarr
 /**/*.tif
 data/
+
+# Approval tests
+**/*.received*
+**/.approval_tests_temp/
+# the rendered project has files that the rules above ignore
+!tests/testdata/**/.vscode

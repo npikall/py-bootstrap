@@ -1,26 +1,12 @@
 set windows-shell := ["powershell"]
-
-# Default command lists all available recipes
-[default]
-_default:
-    @just --list --unsorted
+set default-list
 
 alias c := clean
 alias d := docs
-alias h := hooks
-alias i := info
 alias l := lint
 alias q := check
 alias t := test
-alias hi := hooks-install
 alias fmt := format
-
-# display the system/project information
-info:
-    @echo "{{ CYAN }}Arch{{ NORMAL }}: {{ arch() }}"
-    @echo "{{ CYAN }}OS{{ NORMAL }}: {{ os_family() }}, {{ os() }}"
-    @echo "{{ CYAN }}Num CPU's{{ NORMAL }}: {{ num_cpus() }}"
-    @echo "{{ CYAN }}Project{{ NORMAL }}: `uv version`"
 
 # run the linter [arg:<full|concise|...>]
 lint arg="concise":
@@ -44,28 +30,16 @@ check arg="concise":
 test *args:
     uv run pytest tests/ {{ args }}
 
-# run the tests in different Python versions
-testall *args:
-    uv run --python=3.12 pytest {{ args }}
-    uv run --python=3.14 pytest {{ args }}
+# review the approval tests
+review:
+    ./scripts/approval.sh
 
 # run the formatter, linter, typechecker and the tests
-ci python="3.13":
+ci python="3.15":
     uv run --python={{ python }} ruff format .
     uv run --python={{ python }} ruff check . --fix
     uv run --python={{ python }} ty check .
     uv run --python={{ python }} pytest tests/
-
-# install the pre-commit hooks
-hooks-install:
-    uvx prek install
-
-# run the pre-commit hooks
-hooks:
-    uvx prek run --all-files
-
-# setup the workspace
-dev: hooks-install venv
 
 # clean all build/compilation and cache files and directories
 clean:
@@ -97,7 +71,6 @@ venv:
 docs: venv
     uv run zensical serve
 
-
 # render template to a temp dir for manual inspection
 render:
     copier copy . ./rendered --overwrite --trust --defaults -r HEAD \
@@ -108,6 +81,7 @@ render:
         --data ci_github=true \
         --data 'ci_github_workflows=["Lint_Format", "Documentation", "Publish_PyPI", "Release_GitHub", "Test_Coverage", "Test_Platforms"]' \
         --data ci_gitlab=true \
+        --data editor='["editorconfig","vscode"]' \
         --data repo_name=example \
         --data include_docs=true \
         --data changelog_tool=git-cliff \

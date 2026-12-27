@@ -1,0 +1,5 @@
+--- removed ---
+.editorconfig
+.vscode/extensions.json
+.vscode/settings.json
+--- added or changed ---

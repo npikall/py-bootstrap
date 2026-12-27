@@ -1,0 +1,23 @@
+# Changes here will be overwritten by Copier; NEVER EDIT MANUALLY
+_commit: <commit>
+_src_path: <src_path>
+author_email: john.doe@mail.com
+author_fullname: John Doe
+author_username: jdoe
+changelog_tool: git-cliff
+ci_github: true
+ci_github_workflows:
+- Lint_Format
+- Documentation
+- Publish_PyPI
+- Release_GitHub
+- Test_Coverage
+- Test_Platforms
+ci_gitlab: true
+copyright_license: MIT
+editor:
+- editorconfig
+- vscode
+include_docs: true
+project_name: example
+repo_name: example
