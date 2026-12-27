@@ -3,7 +3,7 @@ build-backend = "uv_build"
 requires = [ "uv-build>=0.14,<0.15" ]
 
 [project]
-name = "{{ project_name | slugify("-") }}"
+name = "{{ py_dist_name }}"
 version = "0.0.0"
 description = "The project description..."
 readme = "README.md"
@@ -41,6 +41,9 @@ dev = [
 {%- endif %}
 ]
 
+[tool.uv.build-backend]
+module-name = "{{ py_import_name }}"
+
 [tool.ruff]
 line-length = 88
 indent-width = 4
@@ -69,7 +72,7 @@ table_format = "long"
 collapse_tables = [ "project.authors" ]
 
 [tool.pytest.ini_options]
-addopts = "--cov={{ py_dist_name }} --cov-report term-missing -rsx --color=yes"
+addopts = "--cov={{ py_import_name }} --cov-report term-missing -rsx --color=yes"
 
 [tool.coverage.run]
 relative_files = true
