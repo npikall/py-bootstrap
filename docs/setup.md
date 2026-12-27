@@ -32,11 +32,11 @@ uv python install 3.12
 
 !!! note
 
-    This template supports Testing in Github Actions for Python 3.10, 3.12, and 3.14 (assuming the versions inbetween will work aswell).
+    This template supports Testing in Github Actions for Python 3.11, 3.12, and 3.14 (assuming the versions inbetween will work aswell).
     You can install multiple versions if needed:
 
     ```bash
-    uv python install 3.10 3.12 3.14
+    uv python install 3.11 3.12 3.14
     ```
 
 ## Install Copier
