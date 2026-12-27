@@ -2,7 +2,7 @@
 
 from importlib.metadata import version
 
-__version__ = version(__name__)
+__version__ = version("my-custom-package")
 
 name = "my_custom_module"
 

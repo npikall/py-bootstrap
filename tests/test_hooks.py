@@ -6,16 +6,8 @@ import pytest
 from conftest import render_project
 from test_approvals import VARIANTS
 
-KNOWN_FAILURES = {"custom_names": "uv_build cannot find the renamed module"}
-
 CONFIGURATIONS = [
-    pytest.param(
-        overrides,
-        id=name,
-        marks=[pytest.mark.xfail(reason=KNOWN_FAILURES[name], strict=True)]
-        if name in KNOWN_FAILURES
-        else [],
-    )
+    pytest.param(overrides, id=name)
     for name, overrides in ({"default": {}} | VARIANTS).items()
 ]
 
