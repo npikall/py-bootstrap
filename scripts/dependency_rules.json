@@ -2,7 +2,7 @@
   {
     "file_glob": "**/pyproject.toml.jinja",
     "package": "pytest",
-    "pattern": "\\\"pytest>=([0-9]*.[0-9]*.[0-9]*)\\\"",
+    "pattern": "\\\"pytest>=([0-9.]*)\\\"",
     "resolver": "pypi",
     "formatter": "default"
   },
@@ -16,35 +16,35 @@
   {
     "file_glob": "**/pyproject.toml.jinja",
     "package": "ruff",
-    "pattern": "\\\"ruff>=([0-9]*.[0-9]*.[0-9]*)\\\"",
+    "pattern": "\\\"ruff>=([0-9.]*)\\\"",
     "resolver": "pypi",
     "formatter": "default"
   },
   {
     "file_glob": "**/pyproject.toml.jinja",
     "package": "ty",
-    "pattern": "\\\"ty>=([0-9]*.[0-9]*.[0-9]*)\\\"",
+    "pattern": "\\\"ty>=([0-9.]*)\\\"",
     "resolver": "pypi",
     "formatter": "default"
   },
   {
     "file_glob": "**/pyproject.toml.jinja",
     "package": "mkdocstrings-python",
-    "pattern": "\\\"mkdocstrings-python>=([0-9]*.[0-9]*.[0-9]*)\\\"",
+    "pattern": "\\\"mkdocstrings-python>=([0-9.]*)\\\"",
     "resolver": "pypi",
     "formatter": "default"
   },
   {
     "file_glob": "**/pyproject.toml.jinja",
     "package": "zensical",
-    "pattern": "\\\"zensical>=([0-9]*.[0-9]*.[0-9]*)\\\"",
+    "pattern": "\\\"zensical>=([0-9.]*)\\\"",
     "resolver": "pypi",
     "formatter": "default"
   },
   {
     "file_glob": "**/pyproject.toml.jinja",
     "package": "uv-build",
-    "pattern": "\\\"uv-build>=([0-9]*.[0-9]*.[0-9]*),<[0-9]*.[0-9]*\\\"",
+    "pattern": "\\\"uv-build>=([0-9.]*),<[0-9]*.[0-9]*\\\"",
     "resolver": "pypi",
     "formatter": "upper_bound"
   },

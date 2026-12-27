@@ -200,12 +200,16 @@ def format_version_replacement(rule: DependencyRule, version: str) -> str:
             return f'version: "{version}"'
 
 
+def drop_trailing_zeros(version: str) -> str:
+    return re.sub(r"(\.0)+$", "", version)
+
+
 def format_dependency_string(package: str, version: str) -> str:
-    return f'"{package}>={version}"'
+    return f'"{package}>={drop_trailing_zeros(version)}"'
 
 
 def format_dependency_string_with_upper(package: str, version: str, upper: str) -> str:
-    return f'"{package}>={version},<{upper}"'
+    return f'"{package}>={drop_trailing_zeros(version)},<{upper}"'
 
 
 def update_file_content(file: Path, pattern: re.Pattern[str], repl: str) -> str:
