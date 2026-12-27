@@ -1,6 +1,6 @@
 [build-system]
 build-backend = "uv_build"
-requires = [ "uv-build>=0.12.1,<0.13" ]
+requires = [ "uv-build>=0.14.0,<0.15" ]
 
 [project]
 name = "example"
@@ -29,12 +29,12 @@ dependencies = []
 # and will not be included in the project requirements when
 # published to PyPI or other indexes
 dev = [
-  "mkdocstrings-python>=2.0.5",
-  "pytest>=9.1.1",
+  "mkdocstrings-python>=2.0.12",
+  "pytest>=9.2.0",
   "pytest-cov>=7",
-  "ruff>=0.16.1",
-  "ty>=0.0.66",
-  "zensical>=0.0.52",
+  "ruff>=0.17.8",
+  "ty>=1.5.0",
+  "zensical>=0.1.8",
 ]
 
 [tool.ruff]
