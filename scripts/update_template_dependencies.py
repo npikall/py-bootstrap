@@ -1,6 +1,8 @@
+import argparse
 import asyncio
 import logging
 import re
+from collections.abc import Sequence
 from enum import StrEnum, auto
 from functools import lru_cache
 from pathlib import Path
@@ -39,14 +41,35 @@ class DependencyRule(BaseModel):
     formatter: Formatting = Formatting.DEFAULT
 
 
-def main() -> None:
+def parse_args(argv: Sequence[str] | None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Update template dependencies.")
+    parser.add_argument(
+        "--check",
+        action="store_true",
+        help="report outdated dependencies without writing any file",
+    )
+    return parser.parse_args(argv)
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    check = parse_args(argv).check
     setup_logging()
     rules = load_rules()
     root = get_project_root()
     template_dir = root / "template"
     latest_versions = collect_latest_versions(rules)
-    for rule in rules:
-        process_rule(rule, template_dir, latest_versions)
+    if check:
+        unresolved = [name for name, version in latest_versions.items() if not version]
+        if unresolved:
+            log.error("cannot fetch latest version of: %s", ", ".join(unresolved))
+            return 1
+    outdated = [
+        process_rule(rule, template_dir, latest_versions, check=check) for rule in rules
+    ]
+    if check and any(outdated):
+        log.error("template dependencies are outdated")
+        return 1
+    return 0
 
 
 def load_rules() -> list[DependencyRule]:
@@ -56,16 +79,26 @@ def load_rules() -> list[DependencyRule]:
 
 
 def process_rule(
-    rule: DependencyRule, root: Path, fetched_versions: VersionMapping
-) -> None:
-    files = root.rglob(rule.file_glob)
-    for file in files:
-        process_file(rule, file, fetched_versions)
+    rule: DependencyRule,
+    root: Path,
+    fetched_versions: VersionMapping,
+    *,
+    check: bool,
+) -> bool:
+    outdated = [
+        process_file(rule, file, fetched_versions, check=check)
+        for file in root.rglob(rule.file_glob)
+    ]
+    return any(outdated)
 
 
 def process_file(
-    rule: DependencyRule, file: Path, fetched_versions: VersionMapping
-) -> None:
+    rule: DependencyRule,
+    file: Path,
+    fetched_versions: VersionMapping,
+    *,
+    check: bool,
+) -> bool:
     log.debug(
         "process file: %s, exists: %s",
         remove_jinja_tags_from_filename(file.name),
@@ -75,12 +108,25 @@ def process_file(
         rule, file, fetched_versions
     )
     if versions is None:
-        return
+        return False
     current, latest = versions
-    if current != latest:
-        apply_update_to_file(rule, file, current, latest)
-    else:
+    # current and latest differ in format for some rules, so compare the content
+    pattern = re.compile(rule.pattern)
+    replacement = format_version_replacement(rule, latest)
+    if update_file_content(file, pattern, replacement) == file.read_text():
         log.info("package %s already at latest version", rule.package)
+        return False
+    if check:
+        log.warning(
+            "outdated %s in %s: %s -> %s",
+            rule.package,
+            remove_jinja_tags_from_filename(file.name),
+            current,
+            latest,
+        )
+    else:
+        apply_update_to_file(rule, file, current, latest)
+    return True
 
 
 def remove_jinja_tags_from_filename(name: str) -> str:
@@ -208,7 +254,6 @@ async def fetch_latest_version(
             return rule.package, latest
 
 
-@lru_cache(maxsize=128)
 async def fetch_latest_version_from_pypi(
     package: str, client: httpx.AsyncClient
 ) -> str | None:
@@ -219,7 +264,6 @@ async def fetch_latest_version_from_pypi(
     return resp.json().get("info", {}).get("version")
 
 
-@lru_cache(maxsize=128)
 async def fetch_latest_version_from_github(
     repo: str, client: httpx.AsyncClient
 ) -> str | None:
@@ -251,4 +295,4 @@ def get_project_root(root_marker_file: str = "pyproject.toml") -> Path:
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
