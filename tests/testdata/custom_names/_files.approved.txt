@@ -1,0 +1,14 @@
+--- removed ---
+src/example/__init__.py
+src/example/py.typed
+--- added or changed ---
+.github/workflows/release.yml
+CONTRIBUTING.md
+README.md
+docs/reference/api.md
+justfile
+pyproject.toml
+src/my_custom_module/__init__.py
+src/my_custom_module/py.typed
+tests/test_meta.py
+zensical.toml

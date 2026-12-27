@@ -1,0 +1,70 @@
+[build-system]
+build-backend = "uv_build"
+requires = [ "uv-build>=0.12.1,<0.13" ]
+
+[project]
+name = "example"
+version = "0.0.0"
+description = "The project description..."
+readme = "README.md"
+authors = [ { name = "John Doe", email = "john.doe@mail.com" } ]
+requires-python = ">=3.10"
+classifiers = [
+  "Intended Audience :: Science/Research",
+  "Natural Language :: English",
+  "Operating System :: POSIX",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Scientific/Engineering",
+  "Topic :: Software Development :: Libraries",
+]
+dependencies = []
+
+[dependency-groups]
+# Unlike optional dependencies, development dependencies are local-only
+# and will not be included in the project requirements when
+# published to PyPI or other indexes
+dev = [
+  
+  "pytest>=9.1.1",
+  "pytest-cov>=7",
+  "ruff>=0.16.1",
+  "ty>=0.0.66",
+  
+]
+
+[tool.ruff]
+line-length = 88
+indent-width = 4
+[tool.ruff.format]
+indent-style = "space"
+quote-style = "double"
+line-ending = "auto"
+skip-magic-trailing-comma = false
+docstring-code-line-length = "dynamic"
+docstring-code-format = false
+[tool.ruff.lint]
+select = [ "ALL" ]
+ignore = [
+  "COM812", # missing-trailing-comma (may conflict with ruff formatter)
+  "D203",   # incorrect-blank-line-before-class (conflicts with D211)
+  "D213",   # multi-line-summary-second-line (conflicts with D212)
+]
+per-file-ignores."**/{tests}/*" = [ "ANN201", "D", "E402", "INP001", "S101" ]
+per-file-ignores."__init__.py" = [ "E402" ]
+fixable = [ "ALL" ]
+unfixable = []
+
+[tool.pyproject-fmt]
+table_format = "long"
+collapse_tables = [ "project.authors" ]
+
+[tool.pytest.ini_options]
+addopts = "--cov=example --cov-report term-missing -rsx --color=yes"
+
+[tool.coverage.run]
+relative_files = true
