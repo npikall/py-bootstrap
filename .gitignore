@@ -71,3 +71,4 @@ data/
 # the rendered project has files that the rules above ignore
 !tests/testdata/**/.vscode
 rendered/
+.scratch/

@@ -71,19 +71,16 @@ The template uses a `Justfile` to provide a simple and consistent interface for 
 Here are some of the core tasks provided:
 
 - `just` Lists all available tasks and aliases.
-- `just info` Display system and project information.
-- `just check` or `just q` Run linting and formatting with ruff and type checking with ty.
+- `just lint` or `just l` Run linting with ruff and type checking with ty.
+- `just fmt` Apply ruff fixes and format the code.
 - `just test` or `just t` Run the test suite.
-- `just testall` Run the test suite against all supported Python versions (3.10, 3.12, 3.14).
-- `just ci [python]` Execute formatting, linting, type checks, and tests in a single command, mirroring the CI pipeline locally. Optional `python` parameter specifies the Python version (default: 3.12).
+- `just cover` Inspect the test coverage in a browser.
 - `just clean` or `just c` Remove build artifacts, caches, and test outputs.
 - `just venv` Install and synchronize all project dependencies into the local virtual environment.
-- `just update` Update all dependencies and upgrade the lockfile.
-- `just hooks` or `just h` Install the pre-commit hooks.
+- `just update` Update the pre-commit hooks and commit the change.
 - `just changelog` Write the changelog using git-changelog.
 - `just release <target>` Make a new release. The target can be `major`, `minor`, `patch`, or a specific semver version.
-- `just dist` or `just d` Build the source distribution and wheel.
-- `just docs` Serve the documentation locally.
+- `just docs` or `just d` Serve the documentation locally.
 - `just init` Initialize a Git repository, install dependencies and hooks, and create the initial commit.
 
 !!! tip "One-time Initialization"
