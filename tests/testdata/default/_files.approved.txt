@@ -30,6 +30,9 @@ docs/reference/api.md
 init.just
 justfile
 pyproject.toml
+scripts/clean.sh
+scripts/release.sh
+scripts/update.sh
 src/example/__init__.py
 src/example/py.typed
 tests/smoke_test.py

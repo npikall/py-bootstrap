@@ -3,3 +3,4 @@ cliff.toml
 --- added or changed ---
 .github/workflows/release.yml
 justfile
+scripts/release.sh
