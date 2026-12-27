@@ -29,8 +29,6 @@ VARIANTS: dict[str, dict[str, object]] = {
     "custom_names": {
         "project_name": "my-awesome-project",
         "repo_name": "awesome-repo",
-        "py_dist_name": "my-custom-package",
-        "py_import_name": "my_custom_module",
     },
 }
 

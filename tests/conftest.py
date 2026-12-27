@@ -27,8 +27,6 @@ DEFAULT_ANSWERS: Final = {
     "include_docs": True,
     "changelog_tool": "git-cliff",
     "copyright_license": "MIT",
-    "py_dist_name": "example",
-    "py_import_name": "example",
     "editor": ' ["editorconfig", "vscode"]',
 }
 
