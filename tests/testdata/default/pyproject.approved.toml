@@ -8,13 +8,12 @@ version = "0.0.0"
 description = "The project description..."
 readme = "README.md"
 authors = [ { name = "John Doe", email = "john.doe@mail.com" } ]
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 classifiers = [
   "Intended Audience :: Science/Research",
   "Natural Language :: English",
   "Operating System :: POSIX",
   "Programming Language :: Python :: 3 :: Only",
-  "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
@@ -51,6 +50,7 @@ docstring-code-format = false
 select = [ "ALL" ]
 ignore = [
   "COM812", # missing-trailing-comma (may conflict with ruff formatter)
+  "CPY001",
   "D203",   # incorrect-blank-line-before-class (conflicts with D211)
   "D213",   # multi-line-summary-second-line (conflicts with D212)
 ]

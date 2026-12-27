@@ -67,7 +67,7 @@ Ready to contribute? Here's how to set up `my-awesome-project` for local develop
    uv sync
 
    # to install the pre-commit hooks
-   just hooks
+   uvx prek install
    ```
 
 4. Create a branch for local development:
@@ -78,14 +78,12 @@ Ready to contribute? Here's how to set up `my-awesome-project` for local develop
 
    Now you can make your changes locally.
 
-5. When you're done making changes, check that your changes are formatted correctly and the tests, including testing other Python versions.
+5. When you're done making changes, check that your changes are formatted correctly and that the tests pass.
 
    ```sh
-   # to lint, format, typecheck and run the tests in python 3.13
-   just ci 3.13
-
-   # or to run the tests on different python versions
-   just test-all
+   just fmt
+   just lint
+   just test
    ```
 
    To get the linter, formatter and the typechecker all you need is [uv].
@@ -106,11 +104,11 @@ Before you submit a pull request, check that it meets these guidelines:
 
 1. The pull request should include tests.
 2. If the pull request adds functionality, the docs should be updated. Put your new functionality into a function with a docstring, and add the feature to the list in README.md.
-3. The pull request should work for Python 3.12 and 3.13. Tests run in GitHub Actions on every pull request to the main branch, make sure that the tests pass for all supported Python versions.
+3. The pull request should work for Python 3.11 to 3.14. Tests run in GitHub Actions on every pull request to the main branch, make sure that the tests pass for all supported Python versions.
 
 ## Deploying
 
-A reminder for the maintainers on how to deploy. Make sure all your changes are committed. Then run:
+A reminder for the maintainers on how to deploy. Make sure all your changes are committed. `just release` lints, tests and checks that the pre-commit hooks are up to date. If the hook check fails, run `just update` first. Then run:
 
 ```sh
 just release patch # target can be semver or bump incrementation
